@@ -1,0 +1,548 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Boards</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel2: #10131a;
+      --text: #e8ecf3;
+      --muted: #9aa4b2;
+      --accent: #ff5a8a;
+      --line: #2a2f3a;
+      --chip: #232836;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f1115 0%, #12151b 100%);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .topbar, .panel {
+      background: rgba(23,26,33,.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+    }
+    .stack {
+      display: grid;
+      gap: 16px;
+    }
+    .sectionTitle {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    input, textarea, select, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0f1218;
+      color: var(--text);
+      padding: 12px 14px;
+      width: 100%;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    button {
+      cursor: pointer;
+      width: auto;
+      white-space: nowrap;
+      background: var(--accent);
+      border-color: transparent;
+      color: white;
+      font-weight: 700;
+    }
+    button.secondary {
+      background: #232836;
+      border-color: var(--line);
+      color: var(--text);
+    }
+    button.chip {
+      display: inline-block;
+      width: auto;
+      margin: 0 8px 8px 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .mediaBox {
+      background: #090b0f;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .mediaBox img, .mediaBox video {
+      max-width: 100%;
+      max-height: 72vh;
+      border-radius: 14px;
+      display: block;
+    }
+    .meta {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .muted { color: var(--muted); }
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: rgba(23,26,33,.95);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb {
+      aspect-ratio: 4 / 3;
+      background: #0b0d12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb img, .thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cardBody {
+      padding: 12px;
+    }
+    .tagList {
+      margin-top: 8px;
+    }
+    .tagPill {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .boardsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .boardCard {
+      background: rgba(17,20,27,.95);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .boardCover {
+      aspect-ratio: 4 / 3;
+      background: #0b0d12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .boardCover img, .boardCover video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .boardBody {
+      padding: 12px;
+    }
+    .boardActions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .formGrid {
+      display: grid;
+      gap: 10px;
+    }
+    .formGrid.two {
+      grid-template-columns: 1fr 1fr;
+    }
+    .toolbarButtons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 980px) {
+      .grid, .topbar, .formGrid.two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Media Boards</h1>
+    <p class="sub">Random media, tags, related items, and Pinterest-style boards in one place.</p>
+
+    <div class="topbar">
+      <input id="searchTags" placeholder="Search tags, comma separated: sunset, nature, car" />
+      <button class="secondary" onclick="searchByTags()">Search</button>
+      <button onclick="loadRandom()">Random media</button>
+    </div>
+
+    <div class="stack" style="margin-bottom:16px;">
+      <div class="panel">
+        <div class="sectionTitle">Trending tags</div>
+        <div id="trending" class="toolbarButtons"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sectionTitle">Boards</div>
+        <div class="formGrid two" style="margin-bottom:12px;">
+          <input id="boardName" placeholder="New board name" />
+          <input id="boardDesc" placeholder="Board description" />
+        </div>
+        <div class="toolbarButtons" style="margin-bottom:14px;">
+          <button onclick="createBoard()">Create board</button>
+          <button class="secondary" onclick="refreshBoards()">Reload boards</button>
+        </div>
+        <div id="boardsGrid" class="boardsGrid"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="sectionTitle">Viewer</div>
+        <div class="mediaBox" id="viewer">
+          <div class="muted">Click “Random media” to start.</div>
+        </div>
+
+        <div class="meta">
+          <input id="file" type="hidden" />
+          <div class="formGrid two">
+            <input id="title" placeholder="Title" />
+            <select id="boardSelect">
+              <option value="">No board selected</option>
+            </select>
+          </div>
+          <textarea id="description" placeholder="Description"></textarea>
+          <input id="tags" placeholder="Tags, comma separated" />
+          <div class="toolbarButtons">
+            <button onclick="saveMeta()">Save metadata / pin to board</button>
+          </div>
+          <div class="muted" id="saveStatus"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sectionTitle" id="resultsTitle">Related / search results</div>
+        <div class="muted" id="resultsHint">Results will appear here.</div>
+        <div id="results" class="results" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFile = "";
+
+    window.addEventListener('load', async () => {
+      await refreshBoards();
+      await loadTrending();
+    });
+
+    async function loadRandom() {
+      const res = await fetch('/api/random');
+      if (!res.ok) {
+        document.getElementById('viewer').innerHTML = '<div class="muted">No media found.</div>';
+        return;
+      }
+
+      const data = await res.json();
+      await showMedia(data);
+    }
+
+    async function showMedia(data) {
+      currentFile = data.file;
+      document.getElementById('file').value = data.file;
+      document.getElementById('title').value = data.title || '';
+      document.getElementById('description').value = data.description || '';
+      document.getElementById('tags').value = (data.tags || []).join(', ');
+
+      let html = '';
+      if (data.type === 'image') {
+        html = `<img src="${data.url}" alt="${escapeHtml(data.file)}">`;
+      } else if (data.type === 'video') {
+        html = `<video src="${data.url}" controls></video>`;
+      } else {
+        html = `<div class="muted">Unsupported media type.</div>`;
+      }
+      document.getElementById('viewer').innerHTML = html;
+
+      await loadRelated(data.file);
+    }
+
+    async function saveMeta() {
+      const body = {
+        file: document.getElementById('file').value,
+        title: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        tags: document.getElementById('tags').value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean),
+        board_id: document.getElementById('boardSelect').value
+      };
+
+      if (!body.file) {
+        setStatus('Load a media file first.');
+        return;
+      }
+
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        setStatus('Save failed: ' + await res.text());
+        return;
+      }
+
+      setStatus(body.board_id ? 'Saved and pinned to board.' : 'Saved successfully.');
+      await refreshBoards();
+      await loadTrending();
+      await loadRelated(body.file);
+    }
+
+    async function createBoard() {
+      const body = {
+        name: document.getElementById('boardName').value,
+        description: document.getElementById('boardDesc').value
+      };
+
+      const res = await fetch('/api/boards/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        alert(await res.text());
+        return;
+      }
+
+      document.getElementById('boardName').value = '';
+      document.getElementById('boardDesc').value = '';
+      await refreshBoards();
+    }
+
+    async function refreshBoards() {
+      const res = await fetch('/api/boards/list');
+      const boards = await res.json();
+
+      const sel = document.getElementById('boardSelect');
+      const grid = document.getElementById('boardsGrid');
+
+      sel.innerHTML = '<option value="">No board selected</option>';
+      grid.innerHTML = '';
+
+      boards.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.id;
+        opt.textContent = `${b.name} (${b.pin_count})`;
+        sel.appendChild(opt);
+
+        const card = document.createElement('div');
+        card.className = 'boardCard';
+
+        const cover = b.cover_url
+          ? (b.cover_type === 'video'
+              ? `<video src="${b.cover_url}" muted></video>`
+              : `<img src="${b.cover_url}" alt="${escapeHtml(b.name)}">`)
+          : `<div class="muted">No cover yet</div>`;
+
+        card.innerHTML = `
+          <div class="boardCover">${cover}</div>
+          <div class="boardBody">
+            <strong>${escapeHtml(b.name)}</strong>
+            <div class="muted" style="margin-top:6px;">${escapeHtml(b.description || '')}</div>
+            <div class="muted" style="margin-top:6px;">${b.pin_count} pins</div>
+            <div class="boardActions">
+              <button class="secondary" onclick="openBoard('${b.id}')">Open</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function openBoard(boardID) {
+      const res = await fetch('/api/boards/get?id=' + encodeURIComponent(boardID));
+      if (!res.ok) {
+        alert(await res.text());
+        return;
+      }
+
+      const board = await res.json();
+      document.getElementById('resultsTitle').textContent = board.name;
+      document.getElementById('resultsHint').textContent = board.description || '';
+
+      renderResults(
+        (board.pins || []).map(p => ({
+          file: p.file,
+          type: p.type,
+          url: p.url,
+          title: p.file,
+          description: '',
+          tags: []
+        }))
+      );
+    }
+
+    async function searchByTags(tagsFromButton) {
+      let tags = tagsFromButton;
+      if (!tags) {
+        tags = document.getElementById('searchTags').value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
+      }
+      if (!tags.length) return;
+
+      const qs = tags.map(t => 'tag=' + encodeURIComponent(t)).join('&');
+      const res = await fetch('/api/search?' + qs);
+      const data = await res.json();
+
+      document.getElementById('resultsTitle').textContent = 'Search results';
+      document.getElementById('resultsHint').textContent = tags.join(', ');
+      renderResults(data);
+    }
+
+    async function loadRelated(file) {
+      const res = await fetch('/api/related?file=' + encodeURIComponent(file));
+      const data = await res.json();
+
+      document.getElementById('resultsTitle').textContent = 'Related media';
+      document.getElementById('resultsHint').textContent = 'Shared tags';
+      renderResults(data);
+    }
+
+    async function loadTrending() {
+      const res = await fetch('/api/trending');
+      const tags = await res.json();
+      const wrap = document.getElementById('trending');
+      wrap.innerHTML = '';
+
+      if (!tags.length) {
+        wrap.innerHTML = '<span class="muted">No trending tags yet.</span>';
+        return;
+      }
+
+      tags.forEach(tag => {
+        const b = document.createElement('button');
+        b.className = 'chip';
+        b.textContent = tag;
+        b.onclick = () => searchByTags([tag]);
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderResults(items) {
+      const root = document.getElementById('results');
+      root.innerHTML = '';
+
+      if (!items || !items.length) {
+        root.innerHTML = '<div class="muted">No matches.</div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'card';
+
+        const thumb = item.type === 'video'
+          ? `<video src="${item.url}" muted></video>`
+          : `<img src="${item.url}" alt="${escapeHtml(item.file)}">`;
+
+        el.innerHTML = `
+          <div class="thumb">${thumb}</div>
+          <div class="cardBody">
+            <strong>${escapeHtml(item.title || item.file)}</strong>
+            <div class="muted" style="margin-top:6px;">${escapeHtml(item.description || '')}</div>
+            <div class="tagList">
+              ${(item.tags || []).map(t => `<span class="tagPill">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+
+        el.onclick = () => loadByFile(item.file);
+        root.appendChild(el);
+      });
+    }
+
+    async function loadByFile(file) {
+      const res = await fetch('/api/get?file=' + encodeURIComponent(file));
+      if (!res.ok) {
+        alert(await res.text());
+        return;
+      }
+      const data = await res.json();
+      await showMedia(data);
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById('saveStatus');
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = '';
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+  </script>
+</body>
+</html>
